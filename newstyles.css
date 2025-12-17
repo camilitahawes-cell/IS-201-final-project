@@ -1,0 +1,251 @@
+body {
+  background-color: #e6d9f2;
+  color: #3a3a3a;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  font-family: 'Lobster', cursive;
+  color: #6b8e6e;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 4rem; 
+}
+
+
+h2, h3 {
+  font-family: 'Lobster', cursive;
+  color: #8f7bb3;
+}
+h2 {
+  text-align: center;
+}
+
+
+h3 {
+  font-family: 'Lobster', cursive;
+  color: #8f7bb3;
+  font-size: 2rem;   /* bigger, but not huge */
+  margin-bottom: 16px;
+}
+h3 {
+  letter-spacing: 1px;
+}
+
+
+p {
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.fun-list li {
+  font-weight: 400;
+}
+
+
+.fun-list {
+  list-style: none;
+  padding: 0;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+/* Base list item styling */
+.fun-list li {
+  margin: 14px 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3a3a3a;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ODD items = light olive green */
+.fun-list li:nth-child(odd) {
+  background-color: #c8d5b9; /* light olive green */
+}
+
+/* EVEN items = white */
+.fun-list li:nth-child(even) {
+  background-color: #ffffff;
+}
+
+/* Hover effect */
+.fun-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+/* Text + first image layout */
+.content-with-image {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.text-content {
+  flex: 1;
+}
+
+.side-image {
+  width: 320px;
+  border-radius: 24px; /* rounded corners */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Bottom image row */
+.bottom-image-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 70px auto 30px;
+  flex-wrap: nowrap; /* forces ONE horizontal row */
+}
+
+.bottom-image-row img {
+  width: 240px; /* bigger so they don’t feel squished */
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile safety */
+@media (max-width: 1000px) {
+  .content-with-image {
+    flex-direction: column;
+  }
+
+  .side-image {
+    margin: 0 auto;
+  }
+
+  .bottom-image-row {
+    flex-wrap: wrap;
+  }
+}
+
+.responsive-iframe {
+  width: 80%;
+  max-width: 800px;
+  height: 450px;
+  border: none;
+  display: block;
+  margin: 40px auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.video-section {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  max-width: 1000px;
+  margin: 60px auto;
+}
+
+.video-section iframe {
+  width: 560px;
+  height: 315px;
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.video-description {
+  background-color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  flex: 1;
+}
+
+.video-description h3 {
+  margin-top: 0;
+  font-family: 'Lobster', cursive;
+  color: #8f7bb3;
+}
+
+.video-description p {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+}
+
+.resume-page {
+  background-color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  color: #2e2e2e;
+}
+
+.resume-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+}
+
+.resume-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 5px;
+}
+
+.contact-info {
+  font-size: 0.95rem;
+}
+
+.contact-info a {
+  color: #6b8e6e;
+  text-decoration: none;
+}
+
+.resume-section {
+  margin-top: 40px;
+}
+
+.resume-section h2 {
+  font-size: 1.6rem;
+  border-bottom: 2px solid #e6d9f2;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+.resume-item {
+  margin-bottom: 24px;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.item-subheader {
+  font-size: 0.95rem;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+}
+
+.resume-item ul {
+  margin-top: 8px;
+  padding-left: 18px;
+}
+
+.resume-item li {
+  margin-bottom: 6px;
+}
+
+.skills-list {
+  columns: 2;
+  padding-left: 18px;
+}
+
+.back-link {
+  margin-top: 50px;
+}
+
+.back-link a {
+  text-decoration: none;
+  color: #8f7bb3;
+  font-weight: 500;
+}

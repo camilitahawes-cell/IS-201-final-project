@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Camilita’s Corner | Nourish Snake</title>
+
+  <style>
+    :root{
+      --lav: #e6d9f2;
+      --lav2:#f3ecfb;
+      --olive:#c8d5b9;
+      --olive2:#6b8e6e;
+      --purple:#8f7bb3;
+      --ink:#2f2f2f;
+      --card:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.10);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--lav), var(--lav2));
+      color: var(--ink);
+      padding: 24px;
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    header{
+      grid-column: 1 / -1;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 14px;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-family: "Lobster", "Brush Script MT", cursive;
+      letter-spacing: .5px;
+      color: var(--olive2);
+      font-size: 2.2rem;
+      line-height:1;
+    }
+    .brand p{
+      margin:0;
+      color:#555;
+      font-size: .95rem;
+    }
+
+    .top-links{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      border: 0;
+      background: var(--olive);
+      color: #1f2a1f;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.12);}
+    .btn.secondary{ background: #ffffff; border: 2px solid var(--lav); color: #333; }
+    .btn.purple{ background: var(--purple); color: #fff; }
+
+    .game-card, .side-card{
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .game-top{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stats{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill{
+      background: #f7f7fb;
+      border: 1px solid #eee;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .92rem;
+      display:flex;
+      gap: 8px;
+      align-items:center;
+    }
+    .pill b{ color: var(--olive2); }
+
+    .controls{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    select{
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #e8e8ee;
+      font-weight: 600;
+      background: #fff;
+      cursor:pointer;
+    }
+
+    canvas{
+      width: 100%;
+      height: auto;
+      display:block;
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 20%, #ffffff, #fbfbff);
+      border: 2px solid #f0ecf8;
+    }
+
+    .hint{
+      margin-top: 10px;
+      color:#555;
+      line-height: 1.5;
+      font-size: .95rem;
+    }
+
+    .hint code{
+      background:#f2effa;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-weight:700;
+    }
+
+    .side-card h2{
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--purple);
+    }
+
+    .list{
+      margin: 0;
+      padding-left: 18px;
+      color:#444;
+      line-height:1.55;
+    }
+
+    .mini{
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff, #faf6ff);
+      border: 1px solid #f0ecf8;
+    }
+
+    .quote{
+      margin: 0;
+      font-style: italic;
+      color:#444;
+    }
+    .quote small{
+      display:block;
+      margin-top:6px;
+      font-style: normal;
+      color:#666;
+      font-weight:600;
+    }
+
+    /* On-screen mobile controls */
+    .dpad{
+      margin-top: 14px;
+      display:none;
+      gap: 10px;
+      justify-content:center;
+      align-items:center;
+      user-select:none;
+    }
+    .dpad button{
+      width: 62px;
+      height: 52px;
+      border-radius: 16px;
+      border: 0;
+      cursor:pointer;
+      font-weight: 900;
+      font-size: 18px;
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(0,0,0,.10);
+      border: 2px solid #f0ecf8;
+    }
+
+    .dpad .col{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .overlay{
+      position: fixed;
+      inset: 0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.35);
+      padding: 18px;
+    }
+    .modal{
+      width: min(520px, 100%);
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      padding: 18px;
+    }
+    .modal h3{
+      margin:0 0 10px;
+      font-family: "Lobster", cursive;
+      color: var(--olive2);
+      font-size: 1.8rem;
+    }
+    .modal p{
+      margin: 0 0 12px;
+      color:#444;
+      line-height:1.6;
+    }
+    .modal .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns: 1fr; }
+      .dpad{ display:flex; }
+      header{ flex-direction:column; align-items:flex-start; }
+      .top-links{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <h1>Nourish Snake</h1>
+      <p>🍓 Fuel your body, build your streak, and keep it balanced — Camilita’s Corner style.</p>
+    </div>
+    <div class="top-links">
+      <a class="btn secondary" href="index.html">← Back to Camilita’s Corner</a>
+      <button class="btn purple" id="btnHelp">How to Play</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main class="game-card" aria-label="Snake game area">
+      <div class="game-top">
+        <div class="stats">
+          <div class="pill">Score: <b id="score">0</b></div>
+          <div class="pill">High Score: <b id="highScore">0</b></div>
+          <div class="pill">Streak: <b id="streak">0</b> 🔥</div>
+          <div class="pill">Speed: <b id="speedLabel">Normal</b></div>
+        </div>
+
+        <div class="controls">
+          <select id="difficulty" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="spicy">Spicy</option>
+          </select>
+          <button class="btn" id="btnStart">Start</button>
+          <button class="btn secondary" id="btnPause">Pause</button>
+          <button class="btn secondary" id="btnSound">Sound: On</button>
+          <button class="btn secondary" id="btnReset">Reset</button>
+        </div>
+      </div>
+
+      <canvas id="game" width="560" height="560" aria-label="Snake game canvas"></canvas>
+
+      <div class="hint">
+        Controls: <code>W</code><code>A</code><code>S</code><code>D</code> or Arrow Keys · <code>Space</code> Pause · Eat 🥑🍓🥕 for points. Avoid “junk” 🍩 or you’ll get a gentle reset.
+      </div>
+
+      <div class="dpad" aria-label="Mobile controls">
+        <div class="col">
+          <button type="button" data-dir="up">▲</button>
+        </div>
+        <div class="col">
+          <button type="button" data-dir="left">◀</button>
+          <button type="button" data-dir="down">▼</button>
+          <button type="button" data-dir="right">▶</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="side-card">
+      <h2>Wellness Twist ✨</h2>
+      <ul class="list">
+        <li><b>Nourish foods</b> (🥑🍓🥕🍋🥦) grow your snake and boost your <b>streak</b>.</li>
+        <li><b>Junk foods</b> (🍩🍟🥤) don’t end the game — they <b>reset your streak</b> (grace, not guilt).</li>
+        <li>Every 5-streak gives a small <b>bonus</b> and a cute message.</li>
+        <li>Pick a difficulty to match your vibe: Easy / Normal / Spicy.</li>
+      </ul>
+
+      <div class="mini">
+        <p class="quote">
+          “Your body is a temple — treat it with love, balance, and intention.”
+          <small>(inspired by 1 Corinthians 6:19–20)</small>
+        </p>
+      </div>
+
+      <div class="mini">
+        <h2 style="margin-top:0;">Theme Tips</h2>
+        <ul class="list">
+          <li>Want it more “Camilita”? Swap the emojis in the code to your favorites.</li>
+          <li>Add a background pattern or your olive/lavender brand icons.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Help / message modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">How to Play</h3>
+      <p>
+        Guide your snake to “nourish foods” to grow and build a wellness streak.
+        If you hit a “junk food,” your streak resets (no shame — just reset and keep going).
+      </p>
+      <p>
+        <b>Keyboard:</b> Arrow Keys or WASD · <b>Pause:</b> Space · <b>Start:</b> Start button.
+        <br/>
+        <b>Mobile:</b> Use the on-screen arrows.
+      </p>
+      <div class="row">
+        <button class="btn secondary" id="btnClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ------- Tiny sound (optional, no files) -------
+    let soundOn = true;
+    const beep = (freq=660, duration=0.06) => {
+      if(!soundOn) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+      o.start();
+      o.stop(ctx.currentTime + duration + 0.02);
+      setTimeout(()=>ctx.close(), 150);
+    };
+
+    // ------- Game setup -------
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    const scoreEl = document.getElementById("score");
+    const streakEl = document.getElementById("streak");
+    const highScoreEl = document.getElementById("highScore");
+    const speedLabelEl = document.getElementById("speedLabel");
+
+    const btnStart = document.getElementById("btnStart");
+    const btnPause = document.getElementById("btnPause");
+    const btnReset = document.getElementById("btnReset");
+    const btnSound = document.getElementById("btnSound");
+    const difficultySel = document.getElementById("difficulty");
+
+    const overlay = document.getElementById("overlay");
+    const btnHelp = document.getElementById("btnHelp");
+    const btnClose = document.getElementById("btnClose");
+
+    const GRID = 20;
+    const SIZE = canvas.width / GRID;
+
+    const nourishFoods = ["🥑","🍓","🥕","🍋","🥦","🍇","🍎"];
+    const junkFoods = ["🍩","🍟","🥤"];
+
+    // Difficulty settings (ticks per second)
+    const speeds = {
+      easy: 7,
+      normal: 10,
+      spicy: 13
+    };
+
+    let tickRate = speeds.normal;
+    let timer = null;
+    let running = false;
+    let paused = false;
+
+    const storageKey = "camilitaSnakeHighScore";
+    let highScore = Number(localStorage.getItem(storageKey) || 0);
+    highScoreEl.textContent = highScore;
+
+    // State
+    let snake, dir, nextDir, food, score, streak, junk;
+
+    function resetGame() {
+      snake = [
+        {x: 6, y: 10},
+        {x: 5, y: 10},
+        {x: 4, y: 10}
+      ];
+      dir = {x: 1, y: 0};
+      nextDir = {x: 1, y: 0};
+
+      score = 0;
+      streak = 0;
+
+      food = spawnItem("nourish");
+      junk = spawnItem("junk");
+
+      updateUI();
+      draw();
+    }
+
+    function updateUI() {
+      scoreEl.textContent = score;
+      streakEl.textContent = streak;
+      speedLabelEl.textContent = difficultySel.value[0].toUpperCase() + difficultySel.value.slice(1);
+      highScoreEl.textContent = highScore;
+    }
+
+    function spawnItem(type) {
+      // pick a random free cell not occupied by snake (or other item)
+      let tries = 0;
+      while (tries++ < 5000) {
+        const x = Math.floor(Math.random() * GRID);
+        const y = Math.floor(Math.random() * GRID);
+        const occupiedBySnake = snake?.some(s => s.x === x && s.y === y);
+        const occupiedByFood = (type !== "nourish" && food && food.x === x && food.y === y);
+        const occupiedByJunk = (type !== "junk" && junk && junk.x === x && junk.y === y);
+        if (!occupiedBySnake && !occupiedByFood && !occupiedByJunk) {
+          const emoji = type === "nourish"
+            ? nourishFoods[Math.floor(Math.random() * nourishFoods.length)]
+            : junkFoods[Math.floor(Math.random() * junkFoods.length)];
+          return {x, y, type, emoji};
+        }
+      }
+      // fallback (shouldn't happen)
+      return {x: 1, y: 1, type, emoji: type === "nourish" ? "🥑" : "🍩"};
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      paused = false;
+      btnStart.textContent = "Running";
+      loop();
+    }
+
+    function pauseToggle() {
+      if (!running) return;
+      paused = !paused;
+      btnPause.textContent = paused ? "Resume" : "Pause";
+      if (!paused) loop();
+    }
+
+    function stopTimer() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+    }
+
+    function loop() {
+      stopTimer();
+      if (!running || paused) return;
+      timer = setTimeout(() => {
+        step();
+        loop();
+      }, 1000 / tickRate);
+    }
+
+    function gameOver(message) {
+      running = false;
+      paused = false;
+      stopTimer();
+      btnStart.textContent = "Start";
+      btnPause.textContent = "Pause";
+      showModal("Game Over 💜", message + "<br/><br/>Press <b>Start</b> to play again!");
+      beep(240, 0.12);
+    }
+
+    function step() {
+      // apply pending direction
+      dir = nextDir;
+
+      const head = snake[0];
+      const newHead = {x: head.x + dir.x, y: head.y + dir.y};
+
+      // wall collision
+      if (newHead.x < 0 || newHead.x >= GRID || newHead.y < 0 || newHead.y >= GRID) {
+        gameOver("You hit the wall — breathe, reset, and try again.");
+        return;
+      }
+
+      // self collision
+      if (snake.some((s, i) => i !== 0 && s.x === newHead.x && s.y === newHead.y)) {
+        gameOver("You ran into yourself — progress over perfection.");
+        return;
+      }
+
+      snake.unshift(newHead);
+
+      // nourish food
+      if (food && newHead.x === food.x && newHead.y === food.y) {
+        score += 10;
+        streak += 1;
+        beep(740, 0.06);
+
+        // streak bonus every 5
+        if (streak % 5 === 0) {
+          score += 15;
+          beep(980, 0.08);
+          showModal("Streak Bonus 🔥", `You hit a <b>${streak}</b>-streak!<br/>Bonus points for consistency 💚`);
+        }
+
+        food = spawnItem("nourish");
+
+        // occasionally move junk so it stays interesting
+        if (Math.random() < 0.55) junk = spawnItem("junk");
+
+      } else if (junk && newHead.x === junk.x && newHead.y === junk.y) {
+        // junk: reset streak (grace!)
+        streak = 0;
+        score = Math.max(0, score - 5);
+        beep(320, 0.08);
+        showModal("Gentle Reset 🤍", "That was a junk-food bump. No guilt — streak reset and we keep going.");
+        junk = spawnItem("junk");
+        // still grow? no — treat like normal move; remove tail below
+      } else {
+        // normal move: remove tail
+        snake.pop();
+      }
+
+      // high score
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem(storageKey, String(highScore));
+      }
+
+      updateUI();
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // subtle grid
+      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = "#e9e3f5";
+      for (let i = 0; i <= GRID; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * SIZE, 0);
+        ctx.lineTo(i * SIZE, canvas.height);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i * SIZE);
+        ctx.lineTo(canvas.width, i * SIZE);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // food + junk (emoji)
+      drawEmoji(food);
+      drawEmoji(junk);
+
+      // snake
+      for (let i = 0; i < snake.length; i++) {
+        const s = snake[i];
+        const x = s.x * SIZE;
+        const y = s.y * SIZE;
+
+        // head vs body styling
+        if (i === 0) {
+          roundRect(x + 2, y + 2, SIZE - 4, SIZE - 4, 10, "#6b8e6e");
+          // eyes
+          ctx.fillStyle = "#1d2a1d";
+          ctx.beginPath(); ctx.arc(x + SIZE*0.35, y + SIZE*0.38, 3, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + SIZE*0.62, y + SIZE*0.38, 3, 0, Math.PI*2); ctx.fill();
+        } else {
+          roundRect(x + 3, y + 3, SIZE - 6, SIZE - 6, 10, "#c8d5b9");
+        }
+      }
+    }
+
+    function drawEmoji(item) {
+      if (!item) return;
+      ctx.font = `${Math.floor(SIZE*0.75)}px system-ui, Apple Color Emoji, Segoe UI Emoji`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.emoji, item.x * SIZE + SIZE/2, item.y * SIZE + SIZE/2 + 1);
+    }
+
+    function roundRect(x, y, w, h, r, fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function setDifficulty(val) {
+      tickRate = speeds[val] || speeds.normal;
+      updateUI();
+      if (running && !paused) loop();
+    }
+
+    // Direction safety: prevent reversing into itself
+    function trySetDir(x, y) {
+      if (snake.length > 1) {
+        const current = dir;
+        // disallow direct reverse
+        if (current.x === -x && current.y === -y) return;
+      }
+      nextDir = {x, y};
+    }
+
+    // Modal helpers
+    function showModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      overlay.querySelector(".modal p").innerHTML = html;
+      overlay.style.display = "grid";
+    }
+    function closeModal() {
+      overlay.style.display = "none";
+    }
+
+    // Inputs
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if (k === "arrowup" || k === "w") trySetDir(0, -1);
+      else if (k === "arrowdown" || k === "s") trySetDir(0, 1);
+      else if (k === "arrowleft" || k === "a") trySetDir(-1, 0);
+      else if (k === "arrowright" || k === "d") trySetDir(1, 0);
+      else if (k === " ") { e.preventDefault(); pauseToggle(); }
+    });
+
+    document.querySelectorAll(".dpad button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = btn.getAttribute("data-dir");
+        if (d === "up") trySetDir(0, -1);
+        if (d === "down") trySetDir(0, 1);
+        if (d === "left") trySetDir(-1, 0);
+        if (d === "right") trySetDir(1, 0);
+      });
+    });
+
+    btnStart.addEventListener("click", () => {
+      if (!running) start();
+    });
+
+    btnPause.addEventListener("click", pauseToggle);
+
+    btnReset.addEventListener("click", () => {
+      running = false;
+      paused = false;
+      stopTimer();
+      btnStart.textContent = "Start";
+      btnPause.textContent = "Pause";
+      resetGame();
+    });
+
+    btnSound.addEventListener("click", () => {
+      soundOn = !soundOn;
+      btnSound.textContent = `Sound: ${soundOn ? "On" : "Off"}`;
+      if (soundOn) beep(660, 0.05);
+    });
+
+    difficultySel.addEventListener("change", (e) => setDifficulty(e.target.value));
+
+    btnHelp.addEventListener("click", () => {
+      overlay.style.display = "grid";
+    });
+    btnClose.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    // Initialize
+    setDifficulty(difficultySel.value);
+    resetGame();
+  </script>
+</body>
+</html>
